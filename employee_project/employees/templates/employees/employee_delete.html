@@ -1,0 +1,19 @@
+{% extends 'employees/base.html' %}
+
+{% block content %}
+
+<h3>
+    Delete Employee?
+</h3>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <button class="btn btn-danger">
+        Delete
+    </button>
+
+</form>
+
+{% endblock %}
