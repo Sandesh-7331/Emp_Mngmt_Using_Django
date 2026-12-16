@@ -1,5 +1,11 @@
 from django.urls import path
-from .views import *
+from .views import (
+    EmployeeCreateView,
+    EmployeeDeleteView,
+    EmployeeListView,
+    EmployeeUpdateView,
+)
+
 urlpatterns = [
     path(
         '',
@@ -12,12 +18,12 @@ urlpatterns = [
         name='employee_add'
     ),
     path(
-        'edit/<init:pk>/',
+        'edit/<int:pk>/',
         EmployeeUpdateView.as_view(),
         name='employee_edit'
     ),
     path(
-        'delete/<init:pk>/',
+        'delete/<int:pk>/',
         EmployeeDeleteView.as_view(),
         name='employee_delete'
     ),

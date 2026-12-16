@@ -1,0 +1,66 @@
+{% extends 'employees/base.html' %}
+
+{% block title %}Employee Directory | EMS{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h3 class="fw-bold text-dark mb-0">Employee Directory</h3>
+        <p class="text-muted small mb-0">Manage your organization's team members and records</p>
+    </div>
+    <a href="{% url 'employee_add' %}" class="btn btn-primary shadow-sm px-4 py-2">
+        <i class="bi bi-person-plus-fill me-1"></i> Add Employee
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">ID</th>
+                        <th>Employee Name</th>
+                        <th>Email Address</th>
+                        <th>Department</th>
+                        <th>Salary</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for emp in employees %}
+                    <tr>
+                        <td class="ps-4 text-muted fw-semibold">#{{ emp.id }}</td>
+                        <td>
+                            <div class="fw-semibold text-dark">{{ emp.name }}</div>
+                        </td>
+                        <td class="text-muted">{{ emp.email }}</td>
+                        <td>
+                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill">
+                                {{ emp.department }}
+                            </span>
+                        </td>
+                        <td class="fw-semibold text-success">₹{{ emp.salary }}</td>
+                        <td class="text-end pe-4">
+                            <a href="{% url 'employee_edit' emp.id %}" class="btn btn-sm btn-outline-secondary me-1">
+                                <i class="bi bi-pencil-square"></i> Edit
+                            </a>
+                            <a href="{% url 'employee_delete' emp.id %}" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash"></i> Delete
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                            No employees added yet. Click <strong>"Add Employee"</strong> to get started.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

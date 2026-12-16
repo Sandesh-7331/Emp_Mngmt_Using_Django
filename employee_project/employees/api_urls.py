@@ -1,15 +1,16 @@
-from django.urls import path, include
-from rest_framework.routers import DefaultRouter
-from .api_views import EmployeeViewSet
-
-router = DefaultRouter()
-
-router.register(
-    'employees',
-    EmployeeViewSet
-)
+from django.urls import path
+from .api_views import EmployeeDetailAPI, EmployeeListCreateAPIView
 
 urlpatterns = [
-    path('', include(router.urls))
+    path(
+        'employees/',
+        EmployeeListCreateAPIView.as_view(),
+        name='api_employee_list',
+    ),
+    path(
+        'employees/<int:pk>/',
+        EmployeeDetailAPI.as_view(),
+        name='api_employee_detail',
+    ),
 ]
 

@@ -6,8 +6,10 @@ class EmployeeForm(forms.ModelForm):
         model = Employee
         fields = ['name', 'email', 'department', 'salary']
         widgets = {
-            'name',
-            'email',
-            'department',
-            'salary',
+            'name': forms.TextInput(attrs={'class': 'form-control'}),
+            'email': forms.EmailInput(attrs={'class': 'form-control'}),
+            'department': forms.TextInput(attrs={'class': 'form-control'}),
+            'salary': forms.NumberInput(
+                attrs={'class': 'form-control', 'step': '0.01'}
+            ),
         }
